@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NEON GRID // Synthesizer & Audio Visualizer</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@500;600;700&family=Syne:wght@500;700;800&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <div id="app">
+      <div class="cyber-container">
+        <!-- HEADER -->
+        <header class="cyber-header">
+          <div class="logo-area">
+            <div class="cyber-badge">SYSTEM ACTIVE</div>
+            <h1 class="logo-text" data-text="NEON GRID">NEON GRID</h1>
+            <span class="sub-logo">AMPLITUDE SEQUENCER</span>
+          </div>
+
+          <div class="global-controls">
+            <button id="btn-play" class="btn btn-primary" title="Start Sequencer">
+              <span class="btn-icon">▶</span> PLAY
+            </button>
+            <button id="btn-clear" class="btn btn-secondary" title="Clear all notes">
+              CLEAR
+            </button>
+            <button id="btn-random" class="btn btn-secondary" title="Generate random pattern">
+              RANDOM
+            </button>
+
+            <div class="control-group">
+              <label for="select-preset">PRESET</label>
+              <select id="select-preset" class="cyber-select">
+                <option value="empty">User Defined</option>
+                <option value="cyberpunk" selected>Cyber Synthwave</option>
+                <option value="chiptune">Chiptune Rush</option>
+                <option value="ambient">Zen Ambient</option>
+                <option value="techno">Neon Techno</option>
+              </select>
+            </div>
+          </div>
+        </header>
+
+        <!-- MAIN LAYOUT -->
+        <main class="cyber-main">
+          <!-- SEQUENCER GRID AREA -->
+          <section class="sequencer-section">
+            <div class="sequencer-header">
+              <div class="seq-info">
+                <span>SCALE: A MINOR PENTATONIC</span>
+              </div>
+              <div class="seq-tempo">
+                <label for="input-bpm">TEMPO: <span id="val-bpm">120</span> BPM</label>
+                <input type="range" id="input-bpm" min="60" max="240" value="120" step="1" class="cyber-slider">
+              </div>
+            </div>
+            
+            <div class="grid-outer">
+              <div class="grid-container" id="grid-sequencer">
+                <!-- Grid items generated dynamically in Javascript -->
+              </div>
+            </div>
+          </section>
+
+          <!-- CONTROL SIDEBAR -->
+          <aside class="sidebar-section">
+            <!-- SYNTHCONTROLS -->
+            <div class="control-panel">
+              <h2 class="panel-title">VOICE SYNTHESIZER</h2>
+              
+              <div class="control-row">
+                <label>WAVEFORM</label>
+                <div class="waveform-selector">
+                  <button class="wave-btn active" data-wave="sine" title="Sine Wave">SINE</button>
+                  <button class="wave-btn" data-wave="triangle" title="Triangle Wave">TRI</button>
+                  <button class="wave-btn" data-wave="sawtooth" title="Sawtooth Wave">SAW</button>
+                  <button class="wave-btn" data-wave="square" title="Square Wave">SQR</button>
+                </div>
+              </div>
+
+              <!-- ENVELOPE -->
+              <h3 class="panel-subtitle">ENVELOPE (ADSR)</h3>
+              <div class="control-row-slider">
+                <div class="slider-label">
+                  <span>Attack</span>
+                  <span id="val-attack">0.05s</span>
+                </div>
+                <input type="range" id="input-attack" min="0.01" max="1" value="0.05" step="0.01" class="cyber-slider">
+              </div>
+
+              <div class="control-row-slider">
+                <div class="slider-label">
+                  <span>Decay</span>
+                  <span id="val-decay">0.15s</span>
+                </div>
+                <input type="range" id="input-decay" min="0.01" max="1" value="0.15" step="0.01" class="cyber-slider">
+              </div>
+
+              <div class="control-row-slider">
+                <div class="slider-label">
+                  <span>Sustain</span>
+                  <span id="val-sustain">0.40</span>
+                </div>
+                <input type="range" id="input-sustain" min="0" max="1" value="0.4" step="0.05" class="cyber-slider">
+              </div>
+
+              <div class="control-row-slider">
+                <div class="slider-label">
+                  <span>Release</span>
+                  <span id="val-release">0.25s</span>
+                </div>
+                <input type="range" id="input-release" min="0.05" max="2" value="0.25" step="0.05" class="cyber-slider">
+              </div>
+
+              <!-- FILTER -->
+              <h3 class="panel-subtitle">LOWPASS FILTER</h3>
+              <div class="control-row-slider">
+                <div class="slider-label">
+                  <span>Cutoff</span>
+                  <span id="val-cutoff">2000Hz</span>
+                </div>
+                <input type="range" id="input-cutoff" min="100" max="10000" value="2000" step="50" class="cyber-slider">
+              </div>
+              
+              <div class="control-row-slider">
+                <div class="slider-label">
+                  <span>Resonance</span>
+                  <span id="val-q">1.0</span>
+                </div>
+                <input type="range" id="input-q" min="0" max="20" value="1.0" step="0.5" class="cyber-slider">
+              </div>
+            </div>
+
+            <!-- EFFECTS PANEL -->
+            <div class="control-panel">
+              <h2 class="panel-title">DIGITAL FX BUS</h2>
+              
+              <div class="control-row-slider">
+                <div class="slider-label">
+                  <span>Delay Time</span>
+                  <span id="val-delay-time">0.3s</span>
+                </div>
+                <input type="range" id="input-delay-time" min="0.1" max="1" value="0.3" step="0.05" class="cyber-slider">
+              </div>
+
+              <div class="control-row-slider">
+                <div class="slider-label">
+                  <span>Delay Feedback</span>
+                  <span id="val-delay-feedback">30%</span>
+                </div>
+                <input type="range" id="input-delay-feedback" min="0" max="95" value="30" step="5" class="cyber-slider">
+              </div>
+
+              <div class="control-row-slider">
+                <div class="slider-label">
+                  <span>Reverb Size</span>
+                  <span id="val-reverb-mix">20%</span>
+                </div>
+                <input type="range" id="input-reverb-mix" min="0" max="90" value="20" step="5" class="cyber-slider">
+              </div>
+            </div>
+
+            <!-- AUDIO VISUALIZER AREA -->
+            <div class="visualizer-container">
+              <canvas id="visualizer-canvas"></canvas>
+              <div class="canvas-glow"></div>
+            </div>
+            
+            <!-- MASTER CONTROLS -->
+            <div class="master-bar">
+              <label for="input-volume">MASTER VOLUME</label>
+              <div class="volume-slider-container">
+                <span class="vol-icon">🔊</span>
+                <input type="range" id="input-volume" min="0" max="100" value="70" class="cyber-slider volume-slider">
+                <span id="val-volume">70%</span>
+              </div>
+            </div>
+          </aside>
+        </main>
+      </div>
+    </div>
+    
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
